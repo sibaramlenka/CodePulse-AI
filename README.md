@@ -34,48 +34,57 @@ CodePulse AI aims to help developers and reviewers prioritize potentially risky 
 ## 3. System Architecture
 
 ```text
-                    Git Repository
-                          |
-                          v
-                  Git Commit Extractor
-                          |
-               +----------+----------+
-               |                     |
-               v                     v
-        Numerical Features      Commit Subject
-               |                     |
-               v                     v
-        Feature Preprocessor       CodeBERT
-               |                     |
-               v                     v
-        13 Numerical Features   768-D Embedding
-               |                     |
-               +----------+----------+
-                          |
-                          v
-                 Hybrid Feature Vector
-                       (781)
-                          |
-                          v
-                       XGBoost
-                          |
-                          v
-                   Risk Prediction
-                          |
-                 +--------+--------+
-                 |                 |
-                 v                 v
-            Risk Assessment    SHAP Explanation
-                 |                 |
-                 +--------+--------+
-                          |
-                          v
-                      FastAPI
-                    REST API
-                          |
-                          v
-                 Streamlit Dashboard
+                 Developer / User
+                        |
+                        v
+                Streamlit Dashboard
+                        |
+                        v
+                  FastAPI REST API
+                        |
+                        v
+                 Input Validation
+                        |
+                        v
+                Git Commit Extractor
+                        |
+               +--------+--------+
+               |                 |
+               v                 v
+        Numerical Features  Commit Subject
+               |                 |
+               v                 v
+        Feature Preprocessor  CodeBERT
+               |                 |
+               v                 v
+        13 Numerical Features 768-D Embedding
+               |                 |
+               +--------+--------+
+                        |
+                        v
+               Feature Concatenation
+                        |
+                        v
+               781-Dimensional Vector
+                        |
+                        v
+                    XGBoost
+                        |
+               +--------+--------+
+               |                 |
+               v                 v
+          Risk Prediction   SHAP Explanation
+               |                 |
+               +--------+--------+
+                        |
+                        v
+                 API Response
+                        |
+                        v
+                Streamlit Dashboard
 ```
+
+``
 
 ## 4. Technology Stack
 
