@@ -3,6 +3,8 @@ import numpy as np
 import joblib
 from pathlib import Path
 
+from src.feature_schema import FEATURE_COLUMNS, EXPECTED_HYBRID_FEATURES
+
 
 # --------------------------------------------------
 # 1. PROJECT PATH CONFIGURATION
@@ -17,23 +19,32 @@ MODEL_PATH = (
     / "hybrid_xgboost_early_stopping.joblib"
 )
 
-FEATURE_COLUMNS_PATH = (
-    PROJECT_ROOT
-    / "models"
-    / "corrected"
-    / "feature_columns.joblib"
-)
+# Feature order is maintained in source code.
+numerical_features = FEATURE_COLUMNS
 
 
 # --------------------------------------------------
-# 2. LOAD MODEL AND FEATURE INFORMATION
+# 2. LAZY MODEL LOADING
 # --------------------------------------------------
 
-model = joblib.load(MODEL_PATH)
+model = None
+explainer = None
 
-numerical_features = joblib.load(
-    FEATURE_COLUMNS_PATH
-)
+
+def get_model():
+
+    global model
+
+    if model is None:
+
+        if not MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"Trained hybrid model not found: {MODEL_PATH}"
+            )
+
+        model = joblib.load(MODEL_PATH)
+
+    return model
 
 
 # --------------------------------------------------
@@ -58,15 +69,7 @@ FEATURE_NAMES = {
 
 
 # --------------------------------------------------
-# 4. SHAP EXPLAINER
-# --------------------------------------------------
-
-# Initialized only when an explanation is requested.
-explainer = None
-
-
-# --------------------------------------------------
-# 5. COMMON INPUT VALIDATION
+# 4. COMMON INPUT VALIDATION
 # --------------------------------------------------
 
 def prepare_hybrid_features(commit_features):
@@ -77,13 +80,14 @@ def prepare_hybrid_features(commit_features):
     )
 
     # Convert 1D input into a single-row matrix.
-    if X.shape == (781,):
+    if X.shape == (EXPECTED_HYBRID_FEATURES,):
         X = X.reshape(1, -1)
 
     # Validate feature dimensions.
-    if X.shape != (1, 781):
+    if X.shape != (1, EXPECTED_HYBRID_FEATURES):
         raise ValueError(
-            "Expected exactly one commit with 781 features."
+            f"Expected exactly one commit with "
+            f"{EXPECTED_HYBRID_FEATURES} features."
         )
 
     # Reject NaN and infinite values.
@@ -96,23 +100,25 @@ def prepare_hybrid_features(commit_features):
 
 
 # --------------------------------------------------
-# 6. PREDICTION-ONLY FUNCTION
+# 5. PREDICTION-ONLY FUNCTION
 # --------------------------------------------------
 
 def predict_hybrid_commit(commit_features):
 
     X = prepare_hybrid_features(commit_features)
 
+    trained_model = get_model()
+
     # Predict probability of class 1 (bug-inducing commit).
     probability = float(
-        model.predict_proba(X)[0][1]
+        trained_model.predict_proba(X)[0][1]
     )
 
     return probability
 
 
 # --------------------------------------------------
-# 7. SHAP EXPLANATION FUNCTION
+# 6. SHAP EXPLANATION FUNCTION
 # --------------------------------------------------
 
 def explain_hybrid_commit(commit_features):
@@ -121,14 +127,16 @@ def explain_hybrid_commit(commit_features):
 
     X = prepare_hybrid_features(commit_features)
 
-    # Import and initialize SHAP only when needed.
+    trained_model = get_model()
+
+    # Initialize SHAP only when an explanation is requested.
     if explainer is None:
         import shap
-        explainer = shap.TreeExplainer(model)
+        explainer = shap.TreeExplainer(trained_model)
 
     # Calculate predicted risk.
     probability = float(
-        model.predict_proba(X)[0][1]
+        trained_model.predict_proba(X)[0][1]
     )
 
     # Calculate SHAP values.

@@ -1,15 +1,15 @@
 
 from pathlib import Path
+
 import numpy as np
+import pytest
 
 from backend.prediction_service import predict_commit_risk
 from backend.logger import LOG_FILE
 
 
-# Project directory
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-# Load real hybrid validation features
 VALIDATION_PATH = (
     PROJECT_ROOT
     / "data"
@@ -19,6 +19,7 @@ VALIDATION_PATH = (
 )
 
 
+@pytest.mark.integration
 def test_prediction_service():
 
     print("\nHYBRID PREDICTION SERVICE TEST")

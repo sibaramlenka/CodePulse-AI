@@ -1,6 +1,8 @@
 
 from pathlib import Path
+
 import numpy as np
+import pytest
 
 from backend.explanation_service import explain_commit_risk
 from backend.logger import LOG_FILE
@@ -17,6 +19,7 @@ VALIDATION_PATH = (
 )
 
 
+@pytest.mark.integration
 def test_explanation_service():
 
     print("\nEXPLANATION SERVICE TEST")

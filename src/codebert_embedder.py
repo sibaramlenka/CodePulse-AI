@@ -20,7 +20,6 @@ MODEL_PATH = (
     / "best"
 )
 
-# The tokenizer is saved alongside the fine-tuned model.
 TOKENIZER_PATH = MODEL_PATH
 
 MAX_LENGTH = 128
@@ -36,30 +35,44 @@ DEVICE = torch.device(
 
 
 # --------------------------------------------------
-# 3. LOAD TOKENIZER AND MODEL
+# 3. LAZY MODEL AND TOKENIZER LOADING
 # --------------------------------------------------
 
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(
-        f"CodeBERT model checkpoint not found: {MODEL_PATH}"
-    )
-
-if not TOKENIZER_PATH.exists():
-    raise FileNotFoundError(
-        f"CodeBERT tokenizer not found: {TOKENIZER_PATH}"
-    )
+tokenizer = None
+model = None
 
 
-tokenizer = AutoTokenizer.from_pretrained(
-    str(TOKENIZER_PATH)
-)
+def load_codebert():
 
-model = AutoModel.from_pretrained(
-    str(MODEL_PATH)
-)
+    global tokenizer, model
 
-model.to(DEVICE)
-model.eval()
+    if model is None or tokenizer is None:
+
+        if not MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"CodeBERT model checkpoint not found: {MODEL_PATH}"
+            )
+
+        if not TOKENIZER_PATH.exists():
+            raise FileNotFoundError(
+                f"CodeBERT tokenizer not found: {TOKENIZER_PATH}"
+            )
+
+        loaded_tokenizer = AutoTokenizer.from_pretrained(
+            str(TOKENIZER_PATH)
+        )
+
+        loaded_model = AutoModel.from_pretrained(
+            str(MODEL_PATH)
+        )
+
+        loaded_model.to(DEVICE)
+        loaded_model.eval()
+
+        tokenizer = loaded_tokenizer
+        model = loaded_model
+
+    return tokenizer, model
 
 
 # --------------------------------------------------
@@ -74,6 +87,9 @@ def generate_codebert_embedding(commit_message: str) -> np.ndarray:
             "Commit message must be a string."
         )
 
+    # Load model only when embedding is requested.
+    active_tokenizer, active_model = load_codebert()
+
     # Handle empty commit messages.
     message = (
         commit_message
@@ -82,7 +98,7 @@ def generate_codebert_embedding(commit_message: str) -> np.ndarray:
     )
 
     # Tokenize commit message.
-    inputs = tokenizer(
+    inputs = active_tokenizer(
         message,
         truncation=True,
         max_length=MAX_LENGTH,
@@ -99,7 +115,7 @@ def generate_codebert_embedding(commit_message: str) -> np.ndarray:
     # Generate embedding without calculating gradients.
     with torch.inference_mode():
 
-        outputs = model(
+        outputs = active_model(
             input_ids=inputs["input_ids"],
             attention_mask=inputs["attention_mask"]
         )

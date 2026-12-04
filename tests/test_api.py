@@ -2,6 +2,7 @@
 from pathlib import Path
 import subprocess
 
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import app
@@ -72,6 +73,7 @@ def test_model_info_endpoint():
 # 5. VALID PREDICTION TEST
 # --------------------------------------------------
 
+@pytest.mark.integration
 def test_valid_prediction():
 
     features = [0.0] * 781
@@ -98,6 +100,7 @@ def test_valid_prediction():
 # 6. EXPLANATION ENDPOINT TEST
 # --------------------------------------------------
 
+@pytest.mark.integration
 def test_explanation_endpoint():
 
     features = [0.0] * 781
@@ -142,6 +145,7 @@ def test_invalid_explanation():
 # 8. VALID GIT PREDICTION TEST
 # --------------------------------------------------
 
+@pytest.mark.integration
 def test_valid_git_prediction():
 
     response = client.post(

@@ -1,24 +1,18 @@
 
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
+from src.feature_schema import FEATURE_COLUMNS
+
+
 # --------------------------------------------------
-# 1. LOAD TRAINED MODEL FEATURE CONFIGURATION
+# 1. PROJECT CONFIGURATION
 # --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-FEATURE_PATH = (
-    PROJECT_ROOT
-    / "models"
-    / "corrected"
-    / "feature_columns.joblib"
-)
-
-FEATURE_COLUMNS = joblib.load(FEATURE_PATH)
 
 # --------------------------------------------------
 # 2. FEATURES THAT REQUIRE LOG1P TRANSFORMATION
@@ -35,6 +29,7 @@ LOG_FEATURES = [
     "a_days",
     "msg_len"
 ]
+
 
 # --------------------------------------------------
 # 3. PREPROCESS RAW COMMIT FEATURES
@@ -82,6 +77,7 @@ def preprocess_commit_features(raw_features: dict) -> pd.DataFrame:
             "All features must contain numeric values"
         ) from error
 
+    # Reject NaN and infinite values.
     if not np.isfinite(X.to_numpy()).all():
         raise ValueError(
             "Features cannot contain NaN or infinity"

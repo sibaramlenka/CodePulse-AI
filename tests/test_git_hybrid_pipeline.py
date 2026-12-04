@@ -2,11 +2,13 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from src.git_hybrid_pipeline import (
     build_hybrid_feature_vector,
     analyze_git_commit
 )
+
 
 # --------------------------------------------------
 # 1. TEST CONFIGURATION
@@ -16,10 +18,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 EXPECTED_FEATURE_COUNT = 781
 
+
 # --------------------------------------------------
 # 2. TEST HYBRID FEATURE GENERATION
 # --------------------------------------------------
 
+@pytest.mark.integration
 def test_hybrid_feature_generation():
 
     hybrid_features, raw_features = build_hybrid_feature_vector(
@@ -41,10 +45,12 @@ def test_hybrid_feature_generation():
     # Check for invalid numerical values.
     assert np.isfinite(hybrid_features).all()
 
+
 # --------------------------------------------------
 # 3. TEST COMPLETE GIT-TO-HYBRID PREDICTION
 # --------------------------------------------------
 
+@pytest.mark.integration
 def test_complete_hybrid_prediction():
 
     result = analyze_git_commit(
