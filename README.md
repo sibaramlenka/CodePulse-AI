@@ -337,3 +337,31 @@ Dockerization, MLOps integration, cloud deployment and final public release docu
 ---
 
 **CodePulse AI - Intelligent Software Change Risk Prediction**
+
+
+
+## Dashboard Screenshots
+
+### 1. Application Overview
+![CodePulse AI Overview](docs/screenshots/Overview.jpeg)
+
+### 2. Commit Risk Analysis
+![Commit Prediction](docs/screenshots/commit-prediction.jpeg)
+
+### 3. Prediction Results
+![Commit Prediction Results](docs/screenshots/commit-prediction-results.jpeg)
+
+### 4. Batch Commit Analysis
+![Batch Commit Analysis](docs/screenshots/Batch-commit-analysis.jpeg)
+
+### 5. Model Explainability
+![Model Explainability](docs/screenshots/Model-explainability.jpeg)
+
+### 6. Model Information
+![Model Information](docs/screenshots/Model-information.jpeg)
+
+### 7. CodeBERT Contributions
+![CodeBERT Contributions](docs/screenshots/codebert-contribution.jpeg)
+
+### 8. Numerical Feature Explainability
+![Numerical Feature Explainability](docs/screenshots/numerical-feature-explainability.jpeg)
