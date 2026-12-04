@@ -1,8 +1,70 @@
+
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Python cache files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
 .ipynb_checkpoints/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Dataset files
 data/raw/*
 data/processed/*
+!data/raw/README.md
+!data/processed/README.md
+
+# Model artifacts
+# Large trained models should not be committed directly.
 models/*
+!models/README.md
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+
+
+# Generated ML datasets and intermediate artifacts
+data/codebert/
+data/features/
+data/hybrid/
+
+# Generated experiment reports and visualizations
+reports/*
+!reports/README.md
+
+# Preserve source scripts used to build/download datasets
+# data/source/ remains trackable

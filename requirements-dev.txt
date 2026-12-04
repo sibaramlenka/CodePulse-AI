@@ -1,0 +1,17 @@
+
+-r requirements.txt
+
+# PyTorch - install separately for the appropriate hardware
+
+# Dataset preparation
+pyarrow==26.0.1
+datasets==5.2.0
+huggingface-hub==2.4.0
+
+# Data analysis and visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+
+# Testing
+pytest==9.2.0
