@@ -179,10 +179,12 @@ def test_valid_git_prediction():
 
 def test_git_repository_outside_project():
 
+    outside_path = PROJECT_ROOT.parent
+
     response = client.post(
         "/predict-git",
         json={
-            "repository_path": "C:/",
+            "repository_path": str(outside_path),
             "commit_hash": "HEAD"
         }
     )
