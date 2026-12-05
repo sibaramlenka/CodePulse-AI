@@ -1,17 +1,13 @@
-
 from pathlib import Path
+import sys
 
 import joblib
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
 from src.git_extractor import extract_numerical_features
 from src.feature_preprocessor import preprocess_commit_features
-
-
-# --------------------------------------------------
-# 1. PROJECT CONFIGURATION
-# --------------------------------------------------
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_PATH = PROJECT_ROOT / "models" / "corrected" / "xgboost.joblib"
 

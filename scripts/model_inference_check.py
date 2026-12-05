@@ -1,8 +1,12 @@
 
 from pathlib import Path
-
+import sys
 import joblib
 import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
 
 from src.feature_preprocessor import preprocess_commit_features
 
@@ -10,7 +14,6 @@ from src.feature_preprocessor import preprocess_commit_features
 # 1. LOAD THE TRAINED XGBOOST MODEL
 # --------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_PATH = (
     PROJECT_ROOT
