@@ -1,14 +1,6 @@
 
-
-import sys
 import numpy as np
 from pathlib import Path
-
-# Add project root to Python import path.
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.git_extractor import (
     extract_commit_message,
@@ -26,7 +18,6 @@ from src.codebert_embedder import (
 from src.hybrid_explainer import (
     explain_hybrid_commit
 )
-
 
 # --------------------------------------------------
 # 1. PROJECT CONFIGURATION

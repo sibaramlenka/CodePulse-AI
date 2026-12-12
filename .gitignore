@@ -1,70 +1,110 @@
 
-# Python virtual environments
+# ==========================================
+# PYTHON ENVIRONMENTS
+# ==========================================
 .venv/
 venv/
 env/
 
-# Python cache files
+# ==========================================
+# PYTHON CACHE
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Jupyter Notebook
+# ==========================================
+# JUPYTER NOTEBOOKS
+# ==========================================
 .ipynb_checkpoints/
 
-# Environment variables and secrets
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
 .env
 .env.*
 !.env.example
 
-# Dataset files
+# ==========================================
+# DATASETS
+# ==========================================
 data/raw/*
 data/processed/*
 !data/raw/README.md
 !data/processed/README.md
 
-# Model artifacts
+# ==========================================
+# GENERATED ML DATASETS AND FEATURES
+# ==========================================
+data/codebert/
+data/features/
+data/hybrid/
+
+# ==========================================
+# MODEL ARTIFACTS
+# ==========================================
 # Large trained models should not be committed directly.
 models/*
 !models/README.md
 
-# Logs
+# ==========================================
+# GENERATED REPORTS AND VISUALIZATIONS
+# ==========================================
+reports/*
+!reports/README.md
+
+# ==========================================
+# MLFLOW LOCAL EXPERIMENT TRACKING
+# ==========================================
+mlruns/
+mlartifacts/
+.mlflow/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+# ==========================================
+# LOGS
+# ==========================================
 logs/*
 !logs/.gitkeep
 
-# Testing and coverage
+# ==========================================
+# TESTING AND COVERAGE
+# ==========================================
 .pytest_cache/
 .coverage
 .coverage.*
 htmlcov/
 
-# IDE and editor files
+# ==========================================
+# IDE AND EDITOR FILES
+# ==========================================
 .vscode/
 .idea/
 
-# Operating system files
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Temporary files
+# ==========================================
+# TEMPORARY FILES AND BACKUPS
+# ==========================================
 *.tmp
 *.bak
 *.log
+train_diff.txt
+*_backup.py
 
-# Streamlit secrets
+# ==========================================
+# STREAMLIT SECRETS
+# ==========================================
 .streamlit/secrets.toml
 
-
-
-# Generated ML datasets and intermediate artifacts
-data/codebert/
-data/features/
-data/hybrid/
-
-# Generated experiment reports and visualizations
-reports/*
-!reports/README.md
-
-# Preserve source scripts used to build/download datasets
-# data/source/ remains trackable
+# ==========================================
+# PRESERVE DATASET SOURCE SCRIPTS
+# ==========================================
+# data/source/ remains trackable.
